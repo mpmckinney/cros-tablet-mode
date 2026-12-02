@@ -1,0 +1,12 @@
+[Unit]
+Description=Virtual SW_TABLET_MODE switch from cros-ec-lid-angle
+After=systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=@PREFIX@/bin/cros-tablet-mode
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
