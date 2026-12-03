@@ -1,6 +1,7 @@
 CC ?= gcc
 CFLAGS ?= -O2 -Wall -Wextra
-LDFLAGS := $(shell pkg-config --cflags --libs libevdev)
+PKG_CFLAGS := $(shell pkg-config --cflags libevdev)
+PKG_LIBS := $(shell pkg-config --libs libevdev)
 BIN := cros-tablet-mode
 PREFIX ?= /usr/local
 UNITDIR ?= /etc/systemd/system
@@ -8,7 +9,7 @@ UNITDIR ?= /etc/systemd/system
 all: $(BIN)
 
 $(BIN): cros-tablet-mode.c
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(PKG_CFLAGS) $< $(LDFLAGS) -o $@ $(PKG_LIBS)
 
 install: $(BIN)
 	$(if $(DESTDIR),,systemctl stop cros-tablet-mode.service || true)

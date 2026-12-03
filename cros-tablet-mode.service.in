@@ -5,8 +5,20 @@ After=systemd-udevd.service
 [Service]
 Type=simple
 ExecStart=@PREFIX@/bin/cros-tablet-mode
-Restart=always
+Restart=on-failure
 RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+DevicePolicy=closed
+DeviceAllow=/dev/uinput rw
 
 [Install]
 WantedBy=multi-user.target
